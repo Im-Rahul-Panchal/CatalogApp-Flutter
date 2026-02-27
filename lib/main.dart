@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:basic_flutter/pages/login_page.dart';
 import 'package:basic_flutter/pages/home_page.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 void main() {
   runApp(MyApp());
@@ -18,7 +19,7 @@ class MyApp extends StatelessWidget {
       darkTheme: ThemeData(
         brightness: Brightness.dark,
         primarySwatch: Colors.deepPurple,
-        fontFamily: 'Lato',
+        fontFamily: GoogleFonts.lato().fontFamily,
       ),
       initialRoute: "/home",
       routes: {
