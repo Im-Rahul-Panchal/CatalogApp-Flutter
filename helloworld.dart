@@ -20,12 +20,16 @@ void main() {
   var c = (a + b) * 2;
   print("Result of c: $c");
 
-  // double pi = 3.14;
-  // bool isFlutterFun = true;
-  // num score = 95.5;
+  double pi = 3.14;
+  bool isFlutterFun = true;
+  num score = 95.5;
 
-  // var dynamicVariable = "I can be anything!";
-  // const pie = 3.14159;
-  // final currentTime = DateTime.now();
-  // print("Current Time: $currentTime");
+  var dynamicVariable = "I can be anything!";
+  const pie = 3.14159;
+  final currentTime = DateTime.now();
+  
+  print("Current Time: $currentTime");
+  print("Value of pie: $pie");
+  print("Value of dynamicVariable: $dynamicVariable");
+
 }
