@@ -1,11 +1,11 @@
 
 
-typedef Calculator (int first, int second);
+typedef Calculator = Function(int first, int second);
 
-sum(int m, int n) {
+void sum(int m, int n) {
   print("Result of Sum: ${m + n}");
 }
-sub(int m, int n) {
+void sub(int m, int n) {
   print("Result of Sum: ${m - n}");
 }
 

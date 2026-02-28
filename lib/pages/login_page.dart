@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 class LoginPage extends StatelessWidget {
+  const LoginPage({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Material(
@@ -45,10 +47,8 @@ class LoginPage extends StatelessWidget {
           ),
           SizedBox(height: 20),
           ElevatedButton(
-            child: const Text("Login"),
             onPressed: () {
               Navigator.pushNamed(context, "/home");
-              print("Login button pressed");
             },
             style: ButtonStyle(
               backgroundColor: WidgetStateProperty.all(
@@ -56,6 +56,7 @@ class LoginPage extends StatelessWidget {
               ),
               foregroundColor: WidgetStateProperty.all(Colors.white),
             ),
+            child: const Text("Login"),
           ),
         ],
       ),
