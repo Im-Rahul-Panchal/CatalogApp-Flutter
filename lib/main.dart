@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:basic_flutter/pages/login_page.dart';
 import 'package:basic_flutter/pages/home_page.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:basic_flutter/utils/routes.dart';
 
 void main() {
   runApp(MyApp());
@@ -23,11 +24,11 @@ class MyApp extends StatelessWidget {
         primarySwatch: Colors.deepPurple,
         fontFamily: GoogleFonts.lato().fontFamily,
       ),
-      initialRoute: "/home",
+      initialRoute: MyRoutes.loginRoute,
       routes: {
-        "/": (context) => LoginPage(),
-        "/home": (context) => HomePage(),
-        "/login": (context) => LoginPage(),
+        "/": (context) => HomePage(),
+        MyRoutes.homeRoute: (context) => HomePage(),
+        MyRoutes.loginRoute: (context) => LoginPage(),
       },
     );
   }

@@ -32,10 +32,7 @@ class HomePage extends StatelessWidget {
               ),
               child: Text(
                 'Navigation',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 24,
-                ),
+                style: TextStyle(color: Colors.white, fontSize: 24),
               ),
             ),
             ListTile(
@@ -54,17 +51,19 @@ class HomePage extends StatelessWidget {
             ),
             ListTile(
               leading: Icon(Icons.people),
-              title: Text('LoginPage'),
+              title: Text('Profile'),
+              onTap: () {},
+            ),
+            ListTile(
+              leading: Icon(Icons.logout),
+              title: Text('Logout'),
               onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => LoginPage()),
-                );
+                Navigator.pushNamed(context, "/login");
               },
             ),
           ],
         ),
       ),
-    );  
+    );
   }
 }
