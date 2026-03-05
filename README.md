@@ -1,4 +1,4 @@
-# basic_flutter
+# Catalog_App
 
 A new Flutter project.
 

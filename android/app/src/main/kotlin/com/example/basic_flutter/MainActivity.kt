@@ -1,4 +1,4 @@
-package com.example.basic_flutter
+package com.example.Catalog_App
 
 import io.flutter.embedding.android.FlutterActivity
 

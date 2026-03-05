@@ -1,4 +1,4 @@
-import 'package:basic_flutter/utils/routes.dart';
+import 'package:Catalog_App/utils/routes.dart';
 import 'package:flutter/material.dart';
 
 class LoginPage extends StatefulWidget {
