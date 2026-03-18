@@ -1,35 +1,42 @@
 import 'package:flutter/material.dart';
-import 'package:Catalog_App/pages/login_page.dart';
-import 'package:Catalog_App/pages/home_page.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:Catalog_App/utils/routes.dart';
+import 'package:provider/provider.dart';
+import 'package:catalog_app/core/theme/theme.dart';
+import 'package:catalog_app/features/catalog/presentation/providers/catalog_provider.dart';
+import 'package:catalog_app/features/catalog/presentation/providers/favorites_provider.dart';
+import 'package:catalog_app/features/cart/presentation/providers/cart_provider.dart';
+import 'package:catalog_app/shared/router/app_router.dart';
 
 void main() {
-  runApp(MyApp());
+  runApp(const MyApp());
 }
 
+/// Main App Widget - Sets up providers and routing
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'Catalog App',
-      // home: HomePage(),
-      themeMode: ThemeMode.light,
-      theme: ThemeData(primarySwatch: Colors.deepPurple, fontFamily: 'Lato'),
-      darkTheme: ThemeData(
-        brightness: Brightness.dark,
-        primarySwatch: Colors.deepPurple,
-        fontFamily: GoogleFonts.lato().fontFamily,
+    return MultiProvider(
+      providers: [
+        // Catalog Provider - Manages product list, search, and filters
+        ChangeNotifierProvider(
+          create: (context) => CatalogProvider()..loadProducts(),
+        ),
+
+        // Favorites Provider - Manages favorite items
+        ChangeNotifierProvider(create: (context) => FavoritesProvider()),
+
+        // Cart Provider - Manages shopping cart with persistence
+        ChangeNotifierProvider(create: (context) => CartProvider()..loadCart()),
+      ],
+      child: MaterialApp.router(
+        debugShowCheckedModeBanner: false,
+        title: 'Catalog App',
+        themeMode: ThemeMode.system,
+        theme: AppTheme.lightTheme,
+        darkTheme: AppTheme.darkTheme,
+        routerConfig: router,
       ),
-      initialRoute: MyRoutes.homeRoute,
-      routes: {
-        "/": (context) => HomePage(),
-        MyRoutes.homeRoute: (context) => HomePage(),
-        MyRoutes.loginRoute: (context) => LoginPage(),
-      },
     );
   }
 }
